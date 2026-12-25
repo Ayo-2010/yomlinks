@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+  <defs>
+    <radialGradient id="gBg" cx="50%" cy="42%" r="78%">
+      <stop offset="0%" stop-color="#1d2b47"/>
+      <stop offset="100%" stop-color="#0a101c"/>
+    </radialGradient>
+    <linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gGaming" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/><stop offset="52%" stop-color="#db2777"/><stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#c3cedd"/>
+    </linearGradient>
+    <linearGradient id="gMetalDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4a63"/><stop offset="100%" stop-color="#131c2e"/>
+    </linearGradient>
+    <filter id="blur16" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="blur70" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#gBg)"/>
+  <circle cx="650" cy="150" r="190" fill="#1d4ed8" opacity=".28" filter="url(#blur70)"/><circle cx="140" cy="660" r="180" fill="#0891b2" opacity=".22" filter="url(#blur70)"/>
+  
+      <ellipse cx="400" cy="590" rx="220" ry="18" fill="#0b1220" opacity="0.16" filter="url(#blur16)"/>
+      <rect x="180" y="300" width="440" height="170" rx="30" fill="url(#gMetalDark)"/>
+      <rect x="220" y="264" width="280" height="52" rx="16" fill="#1e293b"/>
+      <rect x="180" y="452" width="440" height="56" rx="24" fill="#0b1220"/>
+      <circle cx="580" cy="340" r="24" fill="#06b6d4"/><circle cx="580" cy="340" r="9" fill="#0b1220"/>
+      <rect x="232" y="348" width="190" height="46" rx="10" fill="#f8fafc"/>
+      <text x="327" y="379" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="800" font-size="24" fill="#0f172a">106A</text>
+      <path d="M454 366 H540" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/>
+    
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+  <defs>
+    <radialGradient id="gBg" cx="50%" cy="42%" r="78%">
+      <stop offset="0%" stop-color="#1d2b47"/>
+      <stop offset="100%" stop-color="#0a101c"/>
+    </radialGradient>
+    <linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gGaming" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/><stop offset="52%" stop-color="#db2777"/><stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#c3cedd"/>
+    </linearGradient>
+    <linearGradient id="gMetalDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4a63"/><stop offset="100%" stop-color="#131c2e"/>
+    </linearGradient>
+    <filter id="blur16" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="blur70" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#gBg)"/>
+  <circle cx="650" cy="150" r="190" fill="#1d4ed8" opacity=".28" filter="url(#blur70)"/><circle cx="140" cy="660" r="180" fill="#0891b2" opacity=".22" filter="url(#blur70)"/>
+  
+      <ellipse cx="400" cy="570" rx="190" ry="16" fill="#0b1220" opacity="0.16" filter="url(#blur16)"/>
+      <rect x="246" y="252" width="308" height="280" rx="46" fill="url(#gMetalDark)"/>
+      <rect x="246" y="252" width="308" height="280" rx="46" fill="none" stroke="#334155" stroke-width="2"/>
+      <rect x="286" y="470" width="228" height="10" rx="5" fill="#06b6d4"/>
+      <text x="300" y="368" font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="800" font-size="72" fill="#f8fafc">1TB</text>
+      <text x="302" y="404" font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="600" font-size="20" letter-spacing="4" fill="#94a3b8">PORTABLE SSD</text>
+      <rect x="366" y="500" width="68" height="16" rx="8" fill="#0b1220"/>
+    
+</svg>

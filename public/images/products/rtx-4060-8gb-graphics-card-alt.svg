@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+  <defs>
+    <radialGradient id="gBg" cx="50%" cy="42%" r="78%">
+      <stop offset="0%" stop-color="#1d2b47"/>
+      <stop offset="100%" stop-color="#0a101c"/>
+    </radialGradient>
+    <linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gGaming" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/><stop offset="52%" stop-color="#db2777"/><stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#c3cedd"/>
+    </linearGradient>
+    <linearGradient id="gMetalDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4a63"/><stop offset="100%" stop-color="#131c2e"/>
+    </linearGradient>
+    <filter id="blur16" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="blur70" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#gBg)"/>
+  <circle cx="650" cy="150" r="190" fill="#1d4ed8" opacity=".28" filter="url(#blur70)"/><circle cx="140" cy="660" r="180" fill="#0891b2" opacity=".22" filter="url(#blur70)"/>
+  
+      <ellipse cx="400" cy="580" rx="290" ry="18" fill="#0b1220" opacity="0.16" filter="url(#blur16)"/>
+      <rect x="118" y="270" width="584" height="250" rx="26" fill="#111827"/>
+      <rect x="118" y="270" width="584" height="250" rx="26" fill="none" stroke="#334155" stroke-width="3"/>
+      <rect x="150" y="300" width="520" height="190" rx="20" fill="#0b1220"/>
+      <circle cx="280" cy="396" r="72" fill="#0b1220"/><g transform="rotate(18 280 396)"><path d="M280 396 Q332 396 329.1446234658609 422.84783016183536 Z" fill="#334155"/><path d="M280 396 Q319.83431104218687 410.14132741310385 300.3895131402009 448.1561861518418 Z" fill="#334155"/><path d="M280 396 Q289.0297052386804 417.6657705662686 262.0939230120437 449.0600829899594 Z" fill="#334155"/><path d="M280 396 Q254 415.05255888325763 232.17678531043006 425.13657729993866 Z" fill="#334155"/><path d="M280 396 Q231.13598371913275 403.5244431531647 224.6366612578944 387.57974327428974 Z" fill="#334155"/><path d="M280 396 Q231.13598371913275 388.4755568468353 243.00165869776268 353.96284095133024 Z" fill="#334155"/><path d="M280 396 Q253.99999999999997 376.94744111674237 278.678591223709 340.015592538226 Z" fill="#334155"/><path d="M280 396 Q289.0297052386804 374.3342294337314 314.97382560190465 352.2640705738685 Z" fill="#334155"/><path d="M280 396 Q319.83431104218687 381.85867258689615 334.9044182901936 384.97707605871034 Z" fill="#334155"/></g><circle cx="280" cy="396" r="22" fill="#1e293b"/><circle cx="280" cy="396" r="8" fill="#3b82f6"/><circle cx="540" cy="396" r="72" fill="#0b1220"/><g transform="rotate(18 540 396)"><path d="M540 396 Q592 396 589.1446234658608 422.84783016183536 Z" fill="#334155"/><path d="M540 396 Q579.8343110421869 410.14132741310385 560.389513140201 448.1561861518418 Z" fill="#334155"/><path d="M540 396 Q549.0297052386804 417.6657705662686 522.0939230120438 449.0600829899594 Z" fill="#334155"/><path d="M540 396 Q514 415.05255888325763 492.1767853104301 425.13657729993866 Z" fill="#334155"/><path d="M540 396 Q491.13598371913275 403.5244431531647 484.6366612578944 387.57974327428974 Z" fill="#334155"/><path d="M540 396 Q491.13598371913275 388.4755568468353 503.0016586977627 353.96284095133024 Z" fill="#334155"/><path d="M540 396 Q514 376.94744111674237 538.6785912237091 340.015592538226 Z" fill="#334155"/><path d="M540 396 Q549.0297052386803 374.3342294337314 574.9738256019047 352.2640705738685 Z" fill="#334155"/><path d="M540 396 Q579.8343110421869 381.85867258689615 594.9044182901936 384.97707605871034 Z" fill="#334155"/></g><circle cx="540" cy="396" r="22" fill="#1e293b"/><circle cx="540" cy="396" r="8" fill="#3b82f6"/>
+      <rect x="150" y="520" width="420" height="12" rx="6" fill="#f59e0b"/>
+      <rect x="118" y="250" width="16" height="300" rx="6" fill="#94a3b8"/>
+      <rect x="420" y="240" width="96" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+    
+</svg>

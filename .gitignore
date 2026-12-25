@@ -1,0 +1,11 @@
+node_modules
+.nuxt
+.output
+.data
+dist
+data/*.db
+data/*.db-*
+data/uploads
+.env
+*.log
+.DS_Store

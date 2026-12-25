@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+  <defs>
+    <radialGradient id="gBg" cx="50%" cy="42%" r="78%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e7edf6"/>
+    </radialGradient>
+    <linearGradient id="gScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/><stop offset="55%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gGaming" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/><stop offset="52%" stop-color="#db2777"/><stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#c3cedd"/>
+    </linearGradient>
+    <linearGradient id="gMetalDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b4a63"/><stop offset="100%" stop-color="#131c2e"/>
+    </linearGradient>
+    <filter id="blur16" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="blur70" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#gBg)"/>
+  <circle cx="660" cy="140" r="200" fill="#bfdbfe" opacity=".7" filter="url(#blur70)"/><circle cx="130" cy="670" r="190" fill="#cffafe" opacity=".8" filter="url(#blur70)"/>
+  
+      <ellipse cx="400" cy="600" rx="220" ry="18" fill="#0b1220" opacity="0.16" filter="url(#blur16)"/>
+      <rect x="150" y="150" width="500" height="320" rx="18" fill="#0f172a"/>
+      <rect x="164" y="164" width="472" height="282" rx="8" fill="#0b1220"/>
+      <rect x="172" y="172" width="456" height="266" rx="8" fill="url(#gScreen)"/><rect x="172" y="172" width="456" height="266" rx="8" fill="#0b1220" opacity=".14"/><rect x="217.6" y="214.56" width="155.04000000000002" height="9" rx="4.5" fill="#ffffff" opacity=".95"/><rect x="217.6" y="234.56" width="100.32000000000001" height="7" rx="3.5" fill="#ffffff" opacity=".55"/><rect x="217.6" y="294.36" width="113.60000000000001" height="95.75999999999999" rx="8" fill="#ffffff" opacity="0.95"/><rect x="343.2" y="294.36" width="113.60000000000001" height="95.75999999999999" rx="8" fill="#ffffff" opacity="0.22"/><rect x="468.8" y="294.36" width="113.60000000000001" height="95.75999999999999" rx="8" fill="#ffffff" opacity="0.22"/><circle cx="564.16" cy="235.84" r="29.26" fill="#ffffff" opacity=".28"/>
+      <rect x="376" y="470" width="48" height="70" fill="#1e293b"/>
+      <path d="M300 570 Q300 538 336 538 H464 Q500 538 500 570 Z" fill="url(#gMetalDark)"/>
+      <rect x="386" y="562" width="28" height="5" rx="2.5" fill="#06b6d4" opacity=".8"/>
+    
+</svg>
