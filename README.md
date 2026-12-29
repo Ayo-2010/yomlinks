@@ -25,7 +25,6 @@
 | `pnpm build` | Nuxt production build → `.output/` |
 | `pnpm preview` | Preview production build on port **4173** |
 | `pnpm reset-db` | Delete `data/yomlinks.db` (+ `-wal`/`-shm`), `data/uploads`; next start auto-re-schemas + re-seeds |
-| `pnpm lint` | Run ESLint (if configured) |
 
 ## 🌐 Localhost URLs
 
@@ -38,10 +37,8 @@
 | Role | Email | Password |
 |---|---|---|
 | Super Admin | `admin@yomlinks.ng` | `Yomlinks@2026` |
-| Product Manager | `pm@yomlinks.ng` | `test1234` |
-| Customer Support | `cs@yomlinks.ng` | `test1234` |
 
-> **Note:** The seed creates zero testimonials/orders/repairs/enquiries. Use the admin portal to create test data via the CRUD forms.
+> **Note:** The seed creates only the super admin above. Create Product Manager, Service Manager and Customer Support accounts from **Admin → Users** after signing in. The seed creates zero testimonials/orders/repairs/enquiries — add data via the admin portal CRUD forms.
 
 ## ⚙️ Environment Variables
 
@@ -155,14 +152,10 @@ The seed contains placeholder values that must be updated through the **Admin �
 Generates the 76 product images, category art, 23 brand wordmarks, favicon, and og-cover SVGs into `public/images/{products,categories,brands}`. Run:
 
 ```bash
-npx tsx scripts/generate-images.mjs
-```
-
-or
-
-```bash
 node scripts/generate-images.mjs
 ```
+
+> SEO: the social preview card is the raster `public/images/og-cover.png` (1200×630); SVG share images fall back to it automatically. SEO metadata, JSON-LD and canonicals are produced by `app/composables/useSeo.ts` (`usePageSeo`). The dynamic sitemap is served at `/sitemap.xml` and `robots.txt` excludes admin, API, cart/checkout, compare, wishlist and order pages.
 
 ### `scripts/reset-db.mjs`
 
@@ -176,11 +169,15 @@ node scripts/reset-db.mjs
 
 1. `pnpm install`
 2. Fill `.env` with production values (especially `NUXT_SESSION_SECRET`, `NUXT_PUBLIC_SITE_URL`)
-3. `pnpm generate-images.mjs` (or run once on first start — images are pre-generated)
+3. Images are pre-generated in `public/images/`; run `node scripts/generate-images.mjs` only to regenerate them
 4. `pnpm build`
 5. `pnpm preview` — verify all pages and APIs
-6. Deploy `.output/` to your Node.js hosting (supports Node 24 SQLite, h3/nitro server)
-7. Set environment variables on your hosting provider
+6. Deploy `.output/` to your Node.js hosting (requires Node 24+ for built-in `node:sqlite`)
+7. Set environment variables on your hosting provider (see below)
+
+### Vercel deployment notes
+
+The project is configured for Vercel via `vercel.json` (Nitro `vercel` preset). **Important:** Vercel Functions have an ephemeral, read-only filesystem outside `/tmp`. On Vercel this deployment uses `NUXT_DATABASE_PATH=/tmp/yomlinks.db` and `NUXT_UPLOAD_DIR=/tmp/uploads`, which means the SQLite database and uploads are re-seeded/empty on cold starts and are not shared between instances. For durable production data, run on a persistent Node host (VPS/container/Docker) or migrate storage to an external database (e.g. Postgres/Turso) and object storage (e.g. Vercel Blob/S3).
 
 ## 🙏 Acknowledgments
 

@@ -24,11 +24,42 @@ const WHAT_TO_BRING = [
   'A note of passwords or accounts only if needed for testing (never share bank PINs)'
 ]
 
-useSeoMeta({
-  title: () => page.value.title || 'Book a repair',
-  description: () =>
+const seoDescription = computed(
+  () =>
     page.value.description ||
     'Book a laptop, desktop or printer repair online. Get a reference number instantly and track progress from diagnosis to collection.'
+)
+
+const baseUrl = siteBaseUrl()
+
+usePageSeo({
+  title: () => page.value.title || 'Book a repair',
+  description: seoDescription,
+  path: '/repairs',
+  pageType: 'WebPage',
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Repairs', url: '/repairs' }
+  ],
+  mainEntity: () => ({ '@id': `${baseUrl}/#repair-service` }),
+  schema: () => ({
+    '@type': 'Service',
+    '@id': `${baseUrl}/#repair-service`,
+    name: page.value.title || 'Computer repair & technical services',
+    serviceType: 'Computer repair',
+    description: seoDescription.value,
+    url: `${baseUrl}/repairs`,
+    provider: { '@id': `${baseUrl}/#organization` },
+    areaServed: [
+      { '@type': 'City', name: 'Lagos' },
+      { '@type': 'Country', name: 'Nigeria' }
+    ],
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: `${baseUrl}/repairs`,
+      servicePhone: site.value.phone || undefined
+    }
+  })
 })
 </script>
 

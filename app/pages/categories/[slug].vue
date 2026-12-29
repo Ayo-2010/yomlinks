@@ -81,9 +81,40 @@ function setPage(p: number) {
   if (import.meta.client) window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-useSeoMeta({
+const seoDescription = computed(
+  () =>
+    category.value?.description ||
+    `Explore ${category.value?.name || 'products'} at Yomlinks — genuine products with warranty support and expert guidance.`
+)
+const schemaCrumbs = computed(() => [
+  { name: 'Home', url: '/' },
+  { name: 'Categories', url: '/categories' },
+  ...breadcrumb.value.map((b) => ({ name: b.name, url: `/categories/${b.slug}` }))
+])
+
+const baseUrl = siteBaseUrl()
+
+usePageSeo({
   title: () => category.value?.name || 'Category',
-  description: () => category.value?.description || `Explore ${category.value?.name || 'products'} at Yomlinks.`
+  description: seoDescription,
+  path: () => `/categories/${slug.value}`,
+  image: () => category.value?.image_url || '',
+  pageType: 'CollectionPage',
+  breadcrumbs: schemaCrumbs,
+  mainEntity: () => {
+    const start = (result.value.page - 1) * LIMIT
+    return {
+      '@type': 'ItemList',
+      name: category.value?.name || 'Products',
+      numberOfItems: result.value.total,
+      itemListElement: result.value.items.map((p, index) => ({
+        '@type': 'ListItem',
+        position: start + index + 1,
+        name: p.name,
+        url: `${baseUrl}/products/${p.slug}`
+      }))
+    }
+  }
 })
 </script>
 

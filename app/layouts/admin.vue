@@ -2,6 +2,11 @@
 const sidebarOpen = useState<boolean>('admin-sidebar-open', () => false)
 const route = useRoute()
 
+// Keep the entire admin portal out of search indexes, including deep links.
+useHead({
+  meta: [{ name: 'robots', content: 'noindex, nofollow' }]
+})
+
 watch(
   () => route.fullPath,
   () => {

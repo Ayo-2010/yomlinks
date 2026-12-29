@@ -7,5 +7,6 @@ data/*.db
 data/*.db-*
 data/uploads
 .env
+.vercel
 *.log
 .DS_Store

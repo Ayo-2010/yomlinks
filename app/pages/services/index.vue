@@ -17,9 +17,28 @@ const STEPS = [
   { icon: 'CheckCircle2', title: 'Collect & track', text: 'Follow live status updates online and collect your device once it passes our final check.' }
 ]
 
-useSeoMeta({
+const baseUrl = siteBaseUrl()
+
+usePageSeo({
   title: 'Repair & Technical Services',
-  description: 'Professional laptop, desktop and printer repairs, screen and battery replacements, upgrades, OS installation, virus removal and data recovery.'
+  description: 'Professional laptop, desktop and printer repairs, screen and battery replacements, upgrades, OS installation, virus removal and data recovery.',
+  path: '/services',
+  pageType: 'CollectionPage',
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services' }
+  ],
+  mainEntity: () => ({
+    '@type': 'ItemList',
+    name: 'Repair & technical services',
+    numberOfItems: services.value.length,
+    itemListElement: services.value.map((service, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: service.name,
+      url: `${baseUrl}/services/${service.slug}`
+    }))
+  })
 })
 </script>
 

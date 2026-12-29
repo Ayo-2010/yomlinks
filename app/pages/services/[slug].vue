@@ -23,9 +23,52 @@ const waHref = computed(() =>
     : ''
 )
 
-useSeoMeta({
+const seoDescription = computed(
+  () => service.value?.summary || service.value?.description || 'Professional computer repair and technical services from Yomlinks.'
+)
+const crumbs = computed(() => [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services' },
+  { name: service.value?.name || 'Service', url: `/services/${slug.value}` }
+])
+
+const baseUrl = siteBaseUrl()
+
+usePageSeo({
   title: () => service.value?.name || 'Service',
-  description: () => service.value?.summary || service.value?.description || ''
+  description: seoDescription,
+  path: () => `/services/${slug.value}`,
+  image: () => service.value?.image_url || '',
+  pageType: 'WebPage',
+  breadcrumbs: crumbs,
+  mainEntity: () => {
+    const s = service.value
+    if (!s) return null
+    return { '@id': `${baseUrl}/services/${s.slug}#service` }
+  },
+  schema: () => {
+    const s = service.value
+    if (!s) return null
+    return {
+      '@type': 'Service',
+      '@id': `${baseUrl}/services/${s.slug}#service`,
+      name: s.name,
+      serviceType: s.name,
+      description: s.description || s.summary,
+      url: `${baseUrl}/services/${s.slug}`,
+      image: s.image_url ? absoluteSiteUrl(s.image_url, baseUrl) : undefined,
+      provider: { '@id': `${baseUrl}/#organization` },
+      areaServed: [
+        { '@type': 'City', name: 'Lagos' },
+        { '@type': 'Country', name: 'Nigeria' }
+      ],
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceUrl: `${baseUrl}/repairs?service=${encodeURIComponent(s.name)}`,
+        servicePhone: site.value.phone || undefined
+      }
+    }
+  }
 })
 </script>
 

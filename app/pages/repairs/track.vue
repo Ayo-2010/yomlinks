@@ -64,9 +64,16 @@ function resetSearch() {
   formError.value = ''
 }
 
-useSeoMeta({
+usePageSeo({
   title: 'Track your repair',
-  description: 'Enter your repair reference number and phone or email to see the latest status of your device repair.'
+  description: 'Enter your repair reference number and phone or email to see the latest status of your device repair.',
+  path: '/repairs/track',
+  pageType: 'WebPage',
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Repairs', url: '/repairs' },
+    { name: 'Track repair', url: '/repairs/track' }
+  ]
 })
 </script>
 

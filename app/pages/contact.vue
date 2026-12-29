@@ -18,9 +18,17 @@ const whatsappHref = computed(() =>
 
 const mapSrc = computed(() => mapEmbedUrl(site.value.mapQuery || site.value.address || 'Lagos, Nigeria'))
 
-useSeoMeta({
+usePageSeo({
   title: () => info.value.title || 'Contact us',
-  description: () => info.value.description || 'Get in touch with our team by phone, WhatsApp, email or visit our store.'
+  description: () =>
+    info.value.description || 'Get in touch with our team by phone, WhatsApp, email or visit our store.',
+  path: '/contact',
+  pageType: 'ContactPage',
+  includeStore: true,
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Contact', url: '/contact' }
+  ]
 })
 </script>
 

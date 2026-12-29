@@ -1,3 +1,10 @@
+<script setup lang="ts">
+// Auth screens (admin login, forgot/reset password) should never be indexed.
+useHead({
+  meta: [{ name: 'robots', content: 'noindex, nofollow' }]
+})
+</script>
+
 <template>
   <div class="relative flex min-h-screen items-center justify-center overflow-hidden bg-night px-4 py-10">
     <div class="absolute inset-0 bg-[radial-gradient(80%_90%_at_15%_0%,rgb(37_99_235/0.35),transparent_55%),radial-gradient(70%_80%_at_100%_100%,rgb(6_182_212/0.18),transparent_55%)]" aria-hidden="true" />

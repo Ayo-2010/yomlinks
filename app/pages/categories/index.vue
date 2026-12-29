@@ -13,9 +13,28 @@ const totalCategories = computed(() => {
   return count
 })
 
-useSeoMeta({
+const baseUrl = siteBaseUrl()
+
+usePageSeo({
   title: 'Shop by category',
-  description: 'Explore laptops, desktops, accessories, printers, scanners, components, networking and office equipment at Yomlinks.'
+  description: 'Explore laptops, desktops, accessories, printers, scanners, components, networking and office equipment at Yomlinks.',
+  path: '/categories',
+  pageType: 'CollectionPage',
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Categories', url: '/categories' }
+  ],
+  mainEntity: () => ({
+    '@type': 'ItemList',
+    name: 'Product categories',
+    numberOfItems: totalCategories.value,
+    itemListElement: categories.value.map((cat, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: cat.name,
+      url: `${baseUrl}/categories/${cat.slug}`
+    }))
+  })
 })
 </script>
 

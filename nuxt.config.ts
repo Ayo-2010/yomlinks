@@ -45,13 +45,18 @@ export default defineNuxtConfig({
           content:
             'Yomlinks supplies laptops, desktops, accessories, printers and computer components, with expert repairs, upgrades and business technology support.'
         },
+        { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
+        { name: 'application-name', content: 'Yomlinks' },
+        { name: 'apple-mobile-web-app-title', content: 'Yomlinks' },
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'Yomlinks' },
+        { property: 'og:locale', content: 'en_NG' },
         { name: 'twitter:card', content: 'summary_large_image' }
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'apple-touch-icon', href: '/favicon.svg' }
+        { rel: 'apple-touch-icon', href: '/favicon.svg' },
+        { rel: 'sitemap', type: 'application/xml', href: '/sitemap.xml' }
       ]
     },
     pageTransition: { name: 'page', mode: 'out-in' }

@@ -20,9 +20,27 @@ const waHref = computed(() =>
   site.value.whatsapp ? whatsappLink(site.value.whatsapp, `Hello, I have a question about: ${page.value?.title || 'your policies'}.`) : ''
 )
 
-useSeoMeta({
+const seoDescription = computed(
+  () =>
+    page.value?.meta_description ||
+    page.value?.body?.replace(/[#*\[\]()]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160) ||
+    ''
+)
+const isFaqs = computed(() => slug.value === 'faqs')
+const faqEntity = computed(() => (isFaqs.value ? buildFaqMainEntity(page.value?.body || '') : null))
+
+usePageSeo({
   title: () => page.value?.title || 'Information',
-  description: () => page.value?.meta_description || page.value?.body?.slice(0, 160) || ''
+  description: seoDescription,
+  path: () => `/pages/${slug.value}`,
+  type: 'article',
+  pageType: () => (isFaqs.value ? 'FAQPage' : 'WebPage'),
+  dateModified: () => page.value?.updated_at,
+  breadcrumbs: () => [
+    { name: 'Home', url: '/' },
+    { name: page.value?.title || 'Information', url: `/pages/${slug.value}` }
+  ],
+  mainEntity: () => (faqEntity.value && faqEntity.value.length ? faqEntity.value : null)
 })
 </script>
 

@@ -193,10 +193,37 @@ watch(
   }
 )
 
-useSeoMeta({
+const canonicalPath = computed(() => (activeCategory.value ? `/categories/${activeCategory.value.slug}` : '/shop'))
+const schemaCrumbs = computed(() =>
+  crumbs.value.map((c) => ({
+    name: c.label,
+    url: c.to || canonicalPath.value
+  }))
+)
+
+const baseUrl = siteBaseUrl()
+
+usePageSeo({
   title: () => heroTitle.value,
   description: () => heroDescription.value,
-  robots: () => (searchQ.value ? 'noindex, follow' : 'index, follow')
+  path: canonicalPath,
+  pageType: 'CollectionPage',
+  robots: () => (searchQ.value ? 'noindex, follow' : undefined),
+  breadcrumbs: schemaCrumbs,
+  mainEntity: () => {
+    const start = (result.value.page - 1) * LIMIT
+    return {
+      '@type': 'ItemList',
+      name: heroTitle.value,
+      numberOfItems: result.value.total,
+      itemListElement: result.value.items.map((p, index) => ({
+        '@type': 'ListItem',
+        position: start + index + 1,
+        name: p.name,
+        url: `${baseUrl}/products/${p.slug}`
+      }))
+    }
+  }
 })
 </script>
 

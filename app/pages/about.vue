@@ -28,11 +28,18 @@ const trustPoints = [
   { icon: 'MessagesSquare', title: 'Advice before the sale', text: 'We help you match the device to your work, study, gaming or business needs — not just to a price tag.' }
 ]
 
-useSeoMeta({
+usePageSeo({
   title: 'About us',
   description: () =>
     about.value.hero_text ||
-    'Learn about Yomlinks — a computer retail and technology services business helping individuals, students and organisations choose, buy and maintain the right technology.'
+    'Learn about Yomlinks — a computer retail and technology services business helping individuals, students and organisations choose, buy and maintain the right technology.',
+  path: '/about',
+  pageType: 'AboutPage',
+  includeStore: true,
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'About', url: '/about' }
+  ]
 })
 </script>
 

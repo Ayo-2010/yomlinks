@@ -7,7 +7,6 @@ const { categories } = useSite()
 const d = computed(() => data.value)
 const content = computed(() => d.value?.content)
 const site = computed(() => d.value?.site)
-const siteUrl = String(useRuntimeConfig().public.siteUrl || 'http://localhost:3000').replace(/\/$/, '')
 
 const seoTitle = computed(() => `${site.value?.businessName || 'Yomlinks'} — Computers, Accessories, Printers & Repairs`)
 const seoDescription = computed(
@@ -16,41 +15,17 @@ const seoDescription = computed(
     'Quality laptops, desktops, accessories, printers and expert computer repairs from Yomlinks.'
 )
 
-useHead({
-  title: seoTitle,
-  titleTemplate: '%s',
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: () =>
-        JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'Store',
-          name: site.value?.businessName || 'Yomlinks',
-          description: site.value?.tagline || '',
-          url: `${siteUrl}/`,
-          telephone: site.value?.phone || undefined,
-          email: site.value?.email || undefined,
-          address: site.value?.address
-            ? { '@type': 'PostalAddress', streetAddress: site.value.address, addressCountry: 'NG' }
-            : undefined,
-          openingHours: (site.value?.hours || []).map((h) => `${h.days}: ${h.time}`)
-        })
-    }
-  ]
-})
+// Keep the brand name in the homepage <title> without appending it twice.
+useHead({ titleTemplate: '%s' })
 
-useSeoMeta({
+usePageSeo({
+  title: seoTitle,
   description: seoDescription,
-  ogType: 'website',
-  ogTitle: seoTitle,
-  ogDescription: seoDescription,
-  ogUrl: `${siteUrl}/`,
-  ogImage: `${siteUrl}/images/og-cover.svg`,
-  twitterCard: 'summary_large_image',
-  twitterTitle: seoTitle,
-  twitterDescription: seoDescription,
-  twitterImage: `${siteUrl}/images/og-cover.svg`
+  path: '/',
+  image: '/images/og-cover.png',
+  pageType: 'WebPage',
+  includeStore: true,
+  breadcrumbs: [{ name: 'Home', url: '/' }]
 })
 </script>
 

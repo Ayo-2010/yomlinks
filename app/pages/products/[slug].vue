@@ -136,11 +136,10 @@ function askQuestion() {
   })
 }
 
-const siteUrl = String(useRuntimeConfig().public.siteUrl || 'http://localhost:3000').replace(/\/$/, '')
-
+const siteUrl = siteBaseUrl()
 const absoluteUrl = computed(() => `${siteUrl}/products/${product.value?.slug || ''}`)
 const shareImage = computed(() => {
-  const url = product.value?.primary_image || images.value[0]?.url || '/images/og-cover.svg'
+  const url = product.value?.primary_image || images.value[0]?.url || '/images/og-cover.png'
   return /^https?:\/\//.test(url) ? url : `${siteUrl}${url}`
 })
 const metaDescription = computed(() => {
@@ -149,63 +148,49 @@ const metaDescription = computed(() => {
   return `${p.name} — ${p.short_description}`.slice(0, 300)
 })
 
-useSeoMeta({
+const crumbs = computed(() => [
+  { name: 'Home', url: `${siteUrl}/` },
+  { name: 'Shop', url: `${siteUrl}/shop` },
+  ...(data.value?.categoryPath || []).map((c) => ({ name: c.name, url: `${siteUrl}/categories/${c.slug}` })),
+  { name: product.value?.name || 'Product', url: absoluteUrl.value }
+])
+
+usePageSeo({
   title: () => product.value?.name || 'Product',
   description: metaDescription,
-  ogTitle: () => product.value?.name || 'Product',
-  ogDescription: metaDescription,
-  ogImage: shareImage,
-  ogUrl: absoluteUrl,
-  twitterCard: 'summary_large_image',
-  twitterTitle: () => product.value?.name || 'Product',
-  twitterDescription: metaDescription,
-  twitterImage: shareImage
-})
-
-useHead({
-  link: [{ rel: 'canonical', href: absoluteUrl }],
-  script: [
-    {
-      type: 'application/ld+json',
-      innerHTML: () => {
-        const p = product.value
-        if (!p) return '{}'
-        const crumbs = [
-          { name: 'Home', url: `${siteUrl}/` },
-          ...(data.value?.categoryPath || []).map((c) => ({ name: c.name, url: `${siteUrl}/categories/${c.slug}` })),
-          { name: p.name, url: absoluteUrl.value }
-        ]
-        return JSON.stringify({
-          '@context': 'https://schema.org',
-          '@graph': [
-            {
-              '@type': 'Product',
-              name: p.name,
-              description: p.short_description || p.description,
-              sku: p.sku,
-              image: (p.images || []).map((i) => (/^https?:\/\//.test(i.url) ? i.url : `${siteUrl}${i.url}`)),
-              brand: p.brand_name ? { '@type': 'Brand', name: p.brand_name } : undefined,
-              category: p.category_name || undefined,
-              additionalProperty: (p.specifications || []).map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.value })),
-              offers: {
-                '@type': 'Offer',
-                url: absoluteUrl.value,
-                priceCurrency: commerce.value.currency || 'NGN',
-                price: p.price,
-                availability: outOfStock.value ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
-                itemCondition: conditionSchema[p.condition] || 'https://schema.org/NewCondition',
-                seller: { '@type': 'Organization', name: site.value?.businessName || 'Yomlinks' }
-              }
-            },
-            {
-              '@type': 'BreadcrumbList',
-              itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url }))
-            }
-          ]
-        })
+  path: () => `/products/${product.value?.slug || ''}`,
+  image: shareImage,
+  pageType: 'ItemPage',
+  breadcrumbs: crumbs,
+  schema: () => {
+    const p = product.value
+    if (!p) return null
+    return {
+      '@type': 'Product',
+      '@id': `${absoluteUrl.value}#product`,
+      name: p.name,
+      description: p.short_description || p.description,
+      url: absoluteUrl.value,
+      sku: p.sku,
+      mpn: p.model_number || undefined,
+      image: (p.images?.length ? p.images : [{ url: p.primary_image || '/images/categories/computers.svg', alt: p.name }]).map((i) =>
+        /^https?:\/\//.test(i.url) ? i.url : `${siteUrl}${i.url}`
+      ),
+      brand: p.brand_name ? { '@type': 'Brand', name: p.brand_name } : undefined,
+      category: p.category_name || undefined,
+      color: p.colour || undefined,
+      additionalProperty: (p.specifications || []).map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.value })),
+      offers: {
+        '@type': 'Offer',
+        url: absoluteUrl.value,
+        priceCurrency: commerce.value.currency || 'NGN',
+        price: p.price,
+        availability: outOfStock.value ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+        itemCondition: conditionSchema[p.condition] || 'https://schema.org/NewCondition',
+        seller: { '@type': 'Organization', name: site.value?.businessName || 'Yomlinks' }
       }
     }
-  ]
+  }
 })
 
 onBeforeUnmount(() => {

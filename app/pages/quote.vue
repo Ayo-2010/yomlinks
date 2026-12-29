@@ -124,9 +124,15 @@ const WHAT_TO_EXPECT = [
   { icon: 'FileCheck', title: 'Receive a written quote', text: 'We send a clear quotation by email or WhatsApp so you can compare and decide.' }
 ]
 
-useSeoMeta({
+usePageSeo({
   title: 'Request a quote',
-  description: 'Request a tailored quote for laptops, desktops, accessories, printers, bulk orders or office equipment from Yomlinks.'
+  description: 'Request a tailored quote for laptops, desktops, accessories, printers, bulk orders or office equipment from Yomlinks.',
+  path: '/quote',
+  pageType: 'WebPage',
+  breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Request a quote', url: '/quote' }
+  ]
 })
 </script>
 
