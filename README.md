@@ -82,39 +82,38 @@ Yomlinks/
 ├─ .env.example      # env vars skeleton
 ├─ .gitignore        # git excludes (see below)
 ├─ scripts/
-│  ├─ reset-db.mjs   # this script — clears DB + uploads
+│  ├─ reset-db.mjs   # clears DB + uploads (run from project root)
 │  └─ generate-images.mjs  # generates product/brand SVGs into public/images/
+├─ vercel.json       # Vercel framework/build settings (Nuxt)
 └─ .npmrc            # registry URL
 ```
 
 ## 📁 `.gitignore` (delivery‑ready)
 
 ```
+node_modules
+.nuxt
+.output
+.data
+dist
+
 # Database & uploads — never commit
 data/*.db
 data/*.db-*
 data/uploads
 
-# Node / Nuxt / Output
-node_modules
-.nuxt
-.output
-.dist
-.data
-
-# Environment
+# Environment (`.env.example` IS tracked)
 .env
+.env.local
+.env.*.local
+.vercel
 
 # Logs & OS
 *.log
 .DS_Store
-
-# favicon/og generated separately (not tracked)
-favicon.svg
-og-cover.svg
 ```
 
-> **Note:** `.env.example` is **not** gitignored so collaborators can see the required vars. The `data/` folder itself is not excluded — only its contents (`*.db`, `*.db-*`, `uploads/`), which is safe since the DB and uploads are runtime-only.
+> **Note:** `.env.example` is **not** gitignored so collaborators can see the required vars. The `data/` folder itself is not excluded — only its contents (`*.db`, `*.db-*`, `uploads/`), which is safe since the DB and uploads are runtime-only. `public/favicon.svg`, `public/images/og-cover.svg` and `public/images/og-cover.png` are tracked assets.
 
 ## 🌿 Placeholder Contact & Bank Details (update via Admin)
 
